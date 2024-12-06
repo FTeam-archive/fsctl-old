@@ -1,10 +1,13 @@
 /*
- * whatin main.c [-h]
+ * whatin main.c [-h] /home/aboba/text.txt
+ * [text.txt]
+ * Hello, world!
  */
 
 use std::env;
 use std::fs;
 use std::io::Result;
+use std::path::Path;
 
 fn main() -> Result<()> {
     let args: Vec<String> = env::args().collect();
@@ -13,20 +16,37 @@ fn main() -> Result<()> {
 
     let file: String = args[1].clone();
 
-    /*for i in 2..args.len() {
-        let arg = args[i].clone();
-    }*/
+    let filep = Path::new(&file);
+    let isfile = filep.is_file();
+    let isdir = filep.is_dir();
 
-    let content = fs::read_to_string(file);
+    println!("[Content of: {}]", filep.display());
 
-    match content {
-        Ok(string) => { print!("{string}"); Ok(())},
-        Err(_e) => { 
-            let error = _e.to_string();
-            
-            eprintln!("whatin: Error: {error}");
+    if isfile && !isdir {
+        let content = fs::read_to_string(file);
 
-            Ok(())
-         }
+        match content {
+            Ok(string) => { print!("{string}"); return Ok(())},
+            Err(_e) => {
+                let error = _e.to_string();
+
+                eprintln!("whatin: Error: {error}");
+
+                return Ok(())
+            }
+        }
+    } else if !isfile && isdir{
+        match fs::read_dir(filep) {
+            Err(why) => println!("! {:?}", why.kind()),
+            Ok(paths) =>
+            {
+                for path in paths {
+                    println!("{}/{:?}\t", filep.display(), path.unwrap().path().file_name().unwrap());
+                }
+            },
+        }
+    } else {
+
     }
+    Ok(())
 }
