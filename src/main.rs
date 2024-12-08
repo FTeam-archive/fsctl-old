@@ -1,9 +1,3 @@
-/*
- * whatin main.c [-h] /home/aboba/text.txt
- * [text.txt]
- * Hello, world!
- */
-
 use std::env;
 use std::fs;
 use std::io::Result;
@@ -28,9 +22,7 @@ fn main() -> Result<()> {
         match content {
             Ok(string) => { print!("{string}"); return Ok(())},
             Err(_e) => {
-                let error = _e.to_string();
-
-                eprintln!("whatin: Error: {error}");
+                println!("Whatin: error: {}", _e.kind());
 
                 return Ok(())
             }
