@@ -29,23 +29,10 @@ fn main() -> Result<()> {
 
                         println!("{:?}", path.unwrap().path().file_name().unwrap());
 
-<<<<<<< HEAD
         match content {
             Ok(string) => { print!("{string}"); return Ok(())},
             Err(_e) => {
                 println!("Whatin: error: {}", _e.kind());
-=======
-                        if counter >= 3 { println!(); counter = 0; }
-                    }
-                },
-
-                Err(_e) => {
-                    print_error("error", &format!("{}", _e.kind()));
-                }
-            }
-        } else if file.is_file() {
-            let content = fs::read_to_string(file);
->>>>>>> origin/beta
 
             match content {
                 Ok(string) => {
