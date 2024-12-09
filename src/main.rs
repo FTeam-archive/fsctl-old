@@ -3,42 +3,66 @@ use std::fs;
 use std::io::Result;
 use std::path::Path;
 
+fn print_error (msgtype: &str, msgtext: &str){
+    println!("whatin: {}: {}", msgtype, msgtext);
+}
+
 fn main() -> Result<()> {
     let args: Vec<String> = env::args().collect();
 
-    if args.len() < 2 { return Ok(()) }
+    if args.len() < 2 { 
+        print_error("error", "To few arguments");
+        return Ok(())
+    }
 
-    let file: String = args[1].clone();
+    for i in 1..args.len() {
+        let arg = &args[i].clone();
 
-    let filep = Path::new(&file);
-    let isfile = filep.is_file();
-    let isdir = filep.is_dir();
+        let file = Path::new(arg);
 
-    println!("[Content of: {}]", filep.display());
+        if file.is_dir() {
+            match fs::read_dir(file) {
+                Ok(paths) => {
+                    let mut counter = 0;
+                    for path in paths {
+                        counter += 1;
 
-    if isfile && !isdir {
-        let content = fs::read_to_string(file);
+                        println!("{:?}", path.unwrap().path().file_name().unwrap());
 
+<<<<<<< HEAD
         match content {
             Ok(string) => { print!("{string}"); return Ok(())},
             Err(_e) => {
                 println!("Whatin: error: {}", _e.kind());
+=======
+                        if counter >= 3 { println!(); counter = 0; }
+                    }
+                },
 
-                return Ok(())
+                Err(_e) => {
+                    print_error("error", &format!("{}", _e.kind()));
+                }
+            }
+        } else if file.is_file() {
+            let content = fs::read_to_string(file);
+>>>>>>> origin/beta
+
+            match content {
+                Ok(string) => {
+                    print!("{string}"); return Ok(())
+                },
+                Err(_e) => {
+                    print_error("error", &format!("{}", _e.kind()));
+                }
+            }
+        } else {
+            if arg == "-h" || arg == "--help" {
+                println!("WhatIn v0.1.2 beta\n  
+                            whatin <filename|dir> -> content of a file or directory\n  
+                            whatin [-h|--help] -> Show this help\n
+                          fteam, 2024");
             }
         }
-    } else if !isfile && isdir{
-        match fs::read_dir(filep) {
-            Err(why) => println!("! {:?}", why.kind()),
-            Ok(paths) =>
-            {
-                for path in paths {
-                    println!("{}/{:?}\t", filep.display(), path.unwrap().path().file_name().unwrap());
-                }
-            },
-        }
-    } else {
-
     }
     Ok(())
 }
