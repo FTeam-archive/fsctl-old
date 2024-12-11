@@ -10,15 +10,11 @@
 use std::path;
 use std::path::Path;
  
- fn print_error (_msgtype: &str, _msgtext: &str){
-     
- }
- 
  fn main() -> Result<()> {
      let args: Vec<String> = env::args().collect();
  
      if args.len() < 2 { 
-         print_error("error", "Too few arguments");
+         
          return Ok(())
      }
  
@@ -49,7 +45,6 @@ use std::path::Path;
                  },
  
                  Err(_e) => {
-                     print_error("error", &format!("{}", _e.kind()));
                  }
              }
          } else if file.is_file() {
@@ -60,9 +55,7 @@ use std::path::Path;
                  Ok(string) => {
                      println!("{string}"); return Ok(())
                  },
-                 Err(_e) => {
-                     print_error("error", &format!("{}", _e.kind())); return Ok(())
-                 }
+                 Err(_e) => {}
              }
          } else {
              if arg == "-h" || arg == "--help" {
@@ -72,4 +65,3 @@ use std::path::Path;
      }
      Ok(())
  }
- 
