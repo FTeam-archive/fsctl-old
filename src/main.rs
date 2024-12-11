@@ -52,7 +52,7 @@ use std::path::Path;
              }
          } else {
              if arg == "-h" || arg == "--help" {
-                 println!("WhatIn v0.2.0\n\twhatin [-h|--help]\t\t-> list this help,\n\twhatin <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path)\n\twhatin [-h|--help] \t\t-> Show this help\nfteam, 2024");
+                 println!("WhatIn v0.2.0\n\twhatin <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path)\n\twhatin [-h|--help] \t\t-> Show this help\nfteam, 2024");
              }
          }
      }
