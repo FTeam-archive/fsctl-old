@@ -15,28 +15,24 @@ fn main() {
 
             arg if Path::new(arg).is_dir() => read_dir(Path::new(arg), args.clone()),
             
-            "-h" | "--help" => println!("WhatIn v0.2.1 beta\n\twhatin <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path)\n\twhatin [-h|--help] \t\t-> Show this help\nБезперамидье edition\nfteam, 2024"),
+            "-h" | "--help" => println!("WhatIn v0.2.1 beta-rc-2\n\twhatin <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path)\n\twhatin [-h|--help] \t\t-> Show this help\nБезперамидье edition\nfteam, 2024"),
 
             _ => {}
         }
     }
 }
 
- fn read_dir(path: &Path, args: Vec<String>) {
-    println!("?{:?}", path::absolute(path));
+ fn read_dir(path: &Path, _args: Vec<String>) {
+    println!("[?{:?}]", path::absolute(path).unwrap());
 
-    match fs::read_dir(path) {
-        Ok(paths) => {
-            for path in paths {
-                println!("{}", path.expect("I/O error").file_name().to_str().unwrap());
-            }
-        },
-        Err(_e) => panic!("Failed to read dir!")
+    let paths = fs::read_dir(path).expect("Failed to read dir!");
+    for path in paths {
+        println!("{}", path.expect("I/O error").file_name().to_str().unwrap());
     }
  }
 
- fn read_file(path: &Path, args: Vec<String>) {
-    println!("?{:?}", path::absolute(path));
+ fn read_file(path: &Path, _args: Vec<String>) {
+    println!("?{:?}", path::absolute(path).unwrap());
 
     println!("{}", fs::read_to_string(path).expect("Failed to read file!"));
  }
