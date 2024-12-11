@@ -1,12 +1,6 @@
-/*
- * whatin main.c [-h] /home/aboba/text.txt
- * [text.txt]
- * Hello, world!
- */
-
- use std::env;
- use std::fs;
- use std::io::Result;
+use std::env;
+use std::fs;
+use std::io::Result;
 use std::path;
 use std::path::Path;
  
@@ -20,7 +14,6 @@ use std::path::Path;
  
      for i in 1..args.len() {
          let arg = &args[i].clone();
- 
          let file = Path::new(arg);
  
          if file.is_dir() {
@@ -59,7 +52,7 @@ use std::path::Path;
              }
          } else {
              if arg == "-h" || arg == "--help" {
-                 println!("WhatIn v0.2.0\n\twhatin <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path)\n\twhatin [-h|--help] \t\t-> Show this help\nfteam, 2024");
+                 println!("WhatIn v0.2.0\n\twhatin [-h|--help]\t\t-> list this help,\n\twhatin <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path)\n\twhatin [-h|--help] \t\t-> Show this help\nfteam, 2024");
              }
          }
      }
