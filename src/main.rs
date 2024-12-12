@@ -1,60 +1,48 @@
 use std::env;
 use std::fs;
-use std::io::Result;
 use std::path;
 use std::path::Path;
- 
- fn main() -> Result<()> {
-     let args: Vec<String> = env::args().collect();
- 
-     if args.len() < 2 { 
-         
-         return Ok(())
-     }
- 
-     for i in 1..args.len() {
-         let arg = &args[i].clone();
-         let file = Path::new(arg);
- 
-         if file.is_dir() {
-            println!("[Content of: {:?}(dir)]", path::absolute(file)?);
-             match fs::read_dir(file) {
-                 Ok(paths) => {
-                     for path in paths {
-                        match path {
-                            Ok(pathx) => {
-                                if args.contains(&"-f".to_string()) || args.contains(&"--full".to_string()) {
-                                println!("{}/{}",
-                                    path::absolute(file)?.display(),
-                                    pathx.file_name().to_str().unwrap());
-                                } else {
-                                    println!("{}",
-                                    pathx.file_name().to_str().unwrap());
-                                }
-                            },
-                            Err(_e) => {}
-                        }
-                     }
-                 },
- 
-                 Err(_e) => {
-                 }
-             }
-         } else if file.is_file() {
-            println!("[Content of: {:?}(file)]", path::absolute(file)?);
-             let content = fs::read_to_string(file);
- 
-             match content {
-                 Ok(string) => {
-                     println!("{string}"); return Ok(())
-                 },
-                 Err(_e) => {}
-             }
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+
+    if args.len() < 2 {
+        read_dir(Path::new("."), vec![]);
+    }
+
+    for i in 1..args.len() {
+        let arg: &str = &args[i].clone();
+
+        match arg {
+
+            arg if Path::new(arg).is_file() => read_file(Path::new(arg), args.clone()),
+            arg if Path::new(arg).is_dir() => read_dir(Path::new(arg), args.clone()),
+            
+            "-h" | "--help" => println!("WhatIn v0.3.0\n\twhatin [-p|--pwd]\t\t-> show current work directory,\n\twhatin <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path),\n\twhatin [-h|--help] \t\t-> Show this help\nfteam, 2024"),
+            "-p" | "--pwd" => println!("{}", path::absolute(Path::new(".")).unwrap().display() ),
+            _ => {}
+        }
+    }
+}
+
+ fn read_dir(path: &Path, _args: Vec<String>) {
+    println!("[?{:?}]", path::absolute(path).unwrap());
+
+    let paths = fs::read_dir(path).expect("Failed to read dir!");
+
+    for pathx in paths {
+        if _args.contains(&"-f".to_string()) || _args.contains(&"--full".to_string()) {
+            println!("{}/{}",
+                path::absolute(&path.to_str().expect("Error")).expect("I/O error").display(),
+                pathx.expect("I/O error").file_name().to_str().unwrap());
          } else {
-             if arg == "-h" || arg == "--help" {
-                 println!("WhatIn v0.2.0\n\twhatin <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path)\n\twhatin [-h|--help] \t\t-> Show this help\nfteam, 2024");
-             }
+            println!("{}", pathx.expect("I/O error").file_name().to_str().unwrap());
          }
-     }
-     Ok(())
+    }
+ }
+
+ fn read_file(path: &Path, _args: Vec<String>) {
+    println!("[?{:?}]", path::absolute(path).unwrap());
+
+    println!("{}", fs::read_to_string(path).expect("Failed to read file!"));
  }
