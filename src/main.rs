@@ -25,24 +25,24 @@ fn main() {
     }
 }
 
- fn read_dir(path: &Path, _args: Vec<String>) {
+fn read_dir(path: &Path, _args: Vec<String>) {
     println!("[?{:?}]", path::absolute(path).unwrap());
 
     let paths = fs::read_dir(path).expect("Failed to read dir!");
 
     for pathx in paths {
         if _args.contains(&"-f".to_string()) || _args.contains(&"--full".to_string()) {
-            println!("{}/{}",
-                path::absolute(&path.to_str().expect("Error")).expect("I/O error").display(),
-                pathx.expect("I/O error").file_name().to_str().unwrap());
-         } else {
-            println!("{}", pathx.expect("I/O error").file_name().to_str().unwrap());
-         }
+                println!("{}/{}",
+                    path::absolute(&path.to_str().expect("Error")).expect("I/O error").display(),
+                    pathx.expect("I/O error").file_name().to_str().unwrap());
+            } else {
+                println!("{}", pathx.expect("I/O error").file_name().to_str().unwrap());
+            }
+        }
     }
- }
 
- fn read_file(path: &Path, _args: Vec<String>) {
+    fn read_file(path: &Path, _args: Vec<String>) {
     println!("[?{:?}]", path::absolute(path).unwrap());
 
     println!("{}", fs::read_to_string(path).expect("Failed to read file!"));
- }
+}
