@@ -18,7 +18,7 @@ fn main() {
             arg if Path::new(arg).is_file() => read_file(Path::new(arg), args.clone()),
             arg if Path::new(arg).is_dir() => read_dir(Path::new(arg), args.clone()),
             
-            "-h" | "--help" => println!("WhatIn v0.3.0\n\twhatin [-p|--pwd]\t\t-> show current work directory,\n\twhatin <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path),\n\twhatin [-h|--help] \t\t-> Show this help\nfteam, 2024"),
+            "-h" | "--help" => println!("FSCtl v0.3.0\n\tfsctl [-p|--pwd]\t\t-> show current work directory,\n\tfsctl <filename> \t\t-> list file,\n\twhatin <directory> [-f|--full] \t-> list directory (-f - show full path),\n\twhatin [-h|--help] \t\t-> Show this help\nfteam, 2024"),
             "-p" | "--pwd" => println!("{}", path::absolute(Path::new(".")).unwrap().display() ),
             _ => {}
         }
